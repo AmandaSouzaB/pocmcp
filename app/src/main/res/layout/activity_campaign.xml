@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Cabeçalho -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Demonstração de Campanhas"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Esta tela recebe campanhas dinâmicas do Salesforce MCP"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Estado Vazio (quando não há campanha) -->
+        <LinearLayout
+            android:id="@+id/emptyState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="32dp"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aguardando"
+                android:textSize="64sp"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aguardando campanhas..."
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#666666"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Configure uma campanha no MCP e ela aparecerá aqui!"
+                android:textSize="14sp"
+                android:textColor="#999999"
+                android:gravity="center"
+                android:layout_marginBottom="24dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" Instruções:\n\n1. Acesse o Salesforce MCP\n2. Crie uma campanha de dados móveis\n3. Use o target: 'Banner Promocional'\n4. Adicione os campos necessários\n5. Volte para este app!"
+                android:textSize="12sp"
+                android:textColor="#666666"
+                android:background="#FFFFFF"
+                android:padding="16dp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- Container da Campanha (quando há campanha) -->
+        <LinearLayout
+            android:id="@+id/campaignContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="4dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Header com botão fechar -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FF6B35"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/txtCampaignTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_toStartOf="@id/btnCloseCampaign"
+                        android:layout_marginEnd="8dp"
+                        android:text="Título da Campanha"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF" />
+
+                    <ImageView
+                        android:id="@+id/btnCloseCampaign"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:src="@android:drawable/ic_menu_close_clear_cancel"
+                        android:contentDescription="Fechar campanha"
+                        android:padding="4dp" />
+
+                </RelativeLayout>
+
+                <!-- Conteúdo da Campanha -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp"
+                    android:background="#FFFFFF">
+
+                    <!-- Badge de Desconto -->
+                    <TextView
+                        android:id="@+id/txtCampaignDiscount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="50% OFF"
+                        android:textSize="32sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF6B35"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="16dp"
+                        android:visibility="visible" />
+
+                    <!-- Mensagem da Campanha -->
+                    <TextView
+                        android:id="@+id/txtCampaignMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Mensagem da campanha aparecerá aqui"
+                        android:textSize="16sp"
+                        android:textColor="#333333"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp"
+                        android:layout_marginBottom="24dp" />
+
+                    <!-- Botão de Ação (CTA) -->
+                    <Button
+                        android:id="@+id/btnCampaignAction"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="VER OFERTA"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="#FF6B35"
+                        android:paddingVertical="16dp"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Info -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" Esta campanha foi enviada pelo Salesforce MCP!"
+                        android:textSize="12sp"
+                        android:textColor="#999999"
+                        android:layout_gravity="center"
+                        android:gravity="center" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Informações de Debug -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="#FFF9C4"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" Informações de Debug"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#F57F17"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="• Campaign Target: 'Banner Promocional'\n• Verifique o Logcat para ver eventos em tempo real\n• Tag: CampaignActivity"
+                android:textSize="12sp"
+                android:textColor="#827717"
+                android:lineSpacingExtra="2dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

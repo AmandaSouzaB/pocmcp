@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">poc-mcp</string>
+    <!-- Strings da UI (opcional) -->
+    <string name="loading">Carregando...</string>
+    <string name="error_message">Erro ao carregar conteúdo</string>
+    <string name="evergage_scheme">https</string>
+    <string name="evergage_account">i5568l55556qwa3gv3n3n3v1962928</string>
+    <string name="evergage_dataset">engage</string>
+</resources>

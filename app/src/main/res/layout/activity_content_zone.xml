@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Cabeçalho -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Demonstração de Content Zones"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PULL: App solicita conteúdo quando precisa"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:layout_marginBottom="24dp" />
+
+        <!-- SEÇÃO 1: Banner Principal -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📍 Content Zone: Banner Principal"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FF6B35"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Estado Vazio - Banner -->
+        <LinearLayout
+            android:id="@+id/emptyBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="32dp"
+            android:background="#FFFFFF"
+            android:layout_marginBottom="8dp"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📭"
+                android:textSize="48sp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nenhum banner configurado"
+                android:textSize="14sp"
+                android:textColor="#999999"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <!-- Container do Banner -->
+        <LinearLayout
+            android:id="@+id/bannerContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="20dp"
+            android:layout_marginBottom="8dp">
+
+            <!-- Imagem do Banner -->
+            <ImageView
+                android:id="@+id/imgBanner"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="Banner image"
+                android:background="#F0F0F0"
+                android:visibility="gone"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/txtBannerTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Título do Banner"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#FF6B35"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/txtBannerMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mensagem do banner"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="16dp" />
+
+            <Button
+                android:id="@+id/btnBannerAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="VER MAIS"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="#FF6B35"
+                android:paddingVertical="12dp" />
+
+        </LinearLayout>
+
+        <!-- Botão Refresh Banner -->
+        <Button
+            android:id="@+id/btnRefreshBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔄 SOLICITAR BANNER"
+            android:textSize="12sp"
+            android:background="#4CAF50"
+            android:textColor="#FFFFFF"
+            android:paddingVertical="8dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- SEÇÃO 2: Produtos Recomendados -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📍 Content Zone: Produtos Recomendados"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Estado Vazio - Produtos -->
+        <LinearLayout
+            android:id="@+id/emptyProducts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="32dp"
+            android:background="#FFFFFF"
+            android:layout_marginBottom="8dp"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📦"
+                android:textSize="48sp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nenhum produto recomendado"
+                android:textSize="14sp"
+                android:textColor="#999999"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <!-- Container de Produtos -->
+        <LinearLayout
+            android:id="@+id/productsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="20dp"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Produtos para você:"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#333333"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/txtProduct1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="• Produto 1"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txtProduct2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="• Produto 2"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txtProduct3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="• Produto 3"
+                android:textSize="14sp"
+                android:textColor="#666666" />
+
+        </LinearLayout>
+
+        <!-- Botão Refresh Produtos -->
+        <Button
+            android:id="@+id/btnRefreshProducts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔄 SOLICITAR PRODUTOS"
+            android:textSize="12sp"
+            android:background="#2196F3"
+            android:textColor="#FFFFFF"
+            android:paddingVertical="8dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Informações de Debug -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="#E3F2FD">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ℹ️ Modelo PULL (Content Zones)"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="• App SOLICITA conteúdo quando precisa\n• Clique nos botões para buscar conteúdo\n• Configure Content Zones no MCP\n• Verifique o Logcat (Tag: ContentZoneActivity)"
+                android:textSize="12sp"
+                android:textColor="#0D47A1"
+                android:lineSpacingExtra="2dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>
