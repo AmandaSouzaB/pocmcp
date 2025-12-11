@@ -66,28 +66,8 @@ class PersonalizationApp : Application() {
             e.printStackTrace()
         }
     }
-
-    /**
-     * Gera ou recupera o ID do usuário
-     * Em produção, use o ID do seu sistema de autenticação
-     */
     private fun generateUserId(): String {
-        // OPÇÃO 1: Para usuários autenticados (RECOMENDADO em produção)
-        // return AuthManager.getCurrentUserId()
-
-        // OPÇÃO 2: Para testes - ID único baseado no timestamp
-        val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
-        var userId = prefs.getString("user_id", null)
-
-        if (userId == null) {
-            userId = "user_android_${System.currentTimeMillis()}"
-            prefs.edit().putString("user_id", userId).apply()
-            Log.d(TAG, "Novo usuário criado: $userId")
-        } else {
-            Log.d(TAG, "Usuário existente: $userId")
-        }
-
-        return userId
+        return "12345678900"
     }
 
     /**
@@ -97,7 +77,6 @@ class PersonalizationApp : Application() {
     private fun setUserAttributes() {
         try {
             // Exemplos de atributos que você pode definir:
-            // Evergage.getInstance().setUserAttribute("plano", "premium")
             // Evergage.getInstance().setUserAttribute("idade", 28)
             // Evergage.getInstance().setUserAttribute("cidade", "São Paulo")
             // Evergage.getInstance().setUserAttribute("interesses", "tecnologia,games")

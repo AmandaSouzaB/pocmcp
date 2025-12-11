@@ -53,38 +53,17 @@ object EventTracker {
     }
 
     /**
-     * Este método apenas:
-     * 1. Identifica o usuário (setUserId)
-     * 2. Loga os atributos para debug/validação
+     * Loga os atributos para debug/validação
+     * Nota: O userId é definido apenas na inicialização (PersonalizationApp)
      */
     fun setUserAttributes(activity: Activity, attributes: Map<String, Any?>) {
         try {
             Log.d(TAG, "")
             Log.d(TAG, "════════════════════════════════════════")
-            Log.d(TAG, "IDENTIFICAÇÃO DE USUÁRIO")
+            Log.d(TAG, "ATRIBUTOS DO EVENTO")
             Log.d(TAG, "════════════════════════════════════════")
 
-            val evergageInstance = Evergage.getInstance()
-
-            // 1. Extrai o userId dos atributos
-            val userId = attributes["cpf"] as? String
-                ?: attributes["emailAddress"] as? String
-                ?: attributes["email"] as? String
-                ?: attributes["userId"] as? String
-
-            if (userId != null) {
-                // Identifica o usuário no MCP
-                evergageInstance.setUserId(userId)
-                Log.d(TAG, "Usuário identificado: $userId")
-                Log.d(TAG, " Todos os eventos futuros serão associados a este ID")
-            } else {
-                Log.w(TAG, "AVISO: Nenhum userId encontrado!")
-                Log.w(TAG, "   Eventos serão anônimos")
-                return
-            }
-
-            // 2. Loga todos os atributos (apenas para debug/validação)
-            Log.d(TAG, "")
+            // Loga todos os atributos (apenas para debug/validação)
             Log.d(TAG, "Atributos recebidos do app (${attributes.size}):")
             attributes.forEach { (key, value) ->
                 val cleanKey = key.trim()
@@ -93,7 +72,6 @@ object EventTracker {
                     Log.d(TAG, "   • $cleanKey = $cleanValue")
                 }
             }
-
 
         } catch (e: Exception) {
             Log.e(TAG, "Erro ao definir atributos do usuário: ${e.message}")
